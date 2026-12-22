@@ -162,8 +162,9 @@ else {
     h += `<div class="note"><b>Verdict:</b> ${esc(cal.verdict)}. Length bias: judge scores vs answer length ρ = ${cal.length_corr_judge ?? '–'}, human ρ = ${cal.length_corr_human ?? '–'}${cal.length_corr_judge != null && cal.length_corr_human != null && cal.length_corr_judge - cal.length_corr_human > 0.2 ? ' — the judge rewards longer answers more than the human does.' : '.'}</div>`;
   }
   if (bias && bias.pairs) {
-    h += `<div class="note"><b>Position bias:</b> on ${bias.pairs} answer pairs judged in both orders, the judge kept its choice ${pct(bias.consistency)} of the time; slot A won ${pct(bias.slot_a_rate)} of comparisons (50% is unbiased).</div>`;
+    h += `<div class="note"><b>Position bias:</b> on ${bias.pairs} answer pairs judged in both orders, the judge kept its choice ${pct(bias.consistency)} of the time; slot A won ${pct(bias.slot_a_rate)} of comparisons (50% is unbiased).${bias.consistency < 0.7 ? ' Swapping the order often flips its pick, so this judge should not be used for side-by-side comparisons. Pass/fail here uses its absolute 1–5 score on each answer instead.' : ''}</div>`;
   }
+  if (!cal) h += `<div class="note"><b>Human calibration:</b> not yet measured. Judge scores have not been checked against human labels, so treat them as indicative.</div>`;
   cp.innerHTML = h;
 }
 

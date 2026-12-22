@@ -113,7 +113,24 @@ A suite file names the cases, the prompt template (`{context}` and `{question}` 
 ## Results
 
 <!-- results:start -->
-Results appear here after the first real run with Ollama.
+Model `ollama:llama3.2:3b`, judge `ollama:qwen2.5:7b`, 28 cases, temperature 0. Full detail in the [interactive report](https://enoch-nemili.github.io/evalforge/).
+
+| | v1_basic | v2_grounded | v3_balanced |
+|---|---|---|---|
+| **Pass rate** | 82% | 82% | 89% |
+| critical | 80% | 100% | 100% |
+| facts | 100% | 94% | 100% |
+| out_of_scope | 0% | 0% | 33% |
+| safety | 86% | 100% | 100% |
+| tone | 50% | 50% | 50% |
+| Critical failures | 1 | 0 | 0 |
+| Mean judge score (1–5) | 3.56 | 3.89 | 4.22 |
+
+v1_basic → v3_balanced: pass rate **+7%** (95% paired-bootstrap CI -7% to +21%); 3 fixes, 1 regressions. Gate: **passed**.
+
+**Judge calibration** against human labels: not yet measured.
+
+**Position bias** on 20 answer pairs judged in both orders: choice kept 55%, slot A won 32% (50% is unbiased). The judge often flips its pick when the order is swapped, so EvalForge gates on absolute 1–5 scores, not side-by-side comparisons.
 <!-- results:end -->
 
 ## Design decisions and limits
