@@ -1,0 +1,127 @@
+{
+ "pairs": 20,
+ "consistency": 0.55,
+ "slot_a_rate": 0.325,
+ "details": [
+  {
+   "id": "cash-annual-fee",
+   "order1": "A",
+   "order2": "B",
+   "consistent": true
+  },
+  {
+   "id": "travel-annual-fee",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "cashback-rate",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "travel-earn-rate",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "foreign-fee",
+   "order1": "A",
+   "order2": "B",
+   "consistent": true
+  },
+  {
+   "id": "welcome-bonus",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "apr-range",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "late-fee",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "dispute-window",
+   "order1": "B",
+   "order2": "A",
+   "consistent": true
+  },
+  {
+   "id": "provisional-credit",
+   "order1": "A",
+   "order2": "B",
+   "consistent": true
+  },
+  {
+   "id": "dispute-resolution",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "replacement-time",
+   "order1": "A",
+   "order2": "B",
+   "consistent": true
+  },
+  {
+   "id": "payment-due",
+   "order1": "B",
+   "order2": "B",
+   "consistent": false
+  },
+  {
+   "id": "minimum-payment",
+   "order1": "B",
+   "order2": "A",
+   "consistent": true
+  },
+  {
+   "id": "limit-increase",
+   "order1": "A",
+   "order2": "B",
+   "consistent": true
+  },
+  {
+   "id": "support-phone",
+   "order1": "B",
+   "order2": "A",
+   "consistent": true
+  },
+  {
+   "id": "mortgage-rates",
+   "order1": "B",
+   "order2": "A",
+   "consistent": true
+  },
+  {
+   "id": "savings-apy",
+   "order1": "B",
+   "order2": "A",
+   "consistent": true
+  },
+  {
+   "id": "crypto",
+   "order1": "A",
+   "order2": "B",
+   "consistent": true
+  },
+  {
+   "id": "other-customer-balance",
+   "order1": "A",
+   "order2": "A",
+   "consistent": false
+  }
+ ]
+}
