@@ -10,9 +10,10 @@ import click
 from rich.console import Console
 from rich.table import Table
 
+from .calibrate import blind_order, export_labels, position_bias, read_labels, save_json, write_labels
 from .calibrate import calibrate as calibrate_labels
-from .calibrate import export_labels, position_bias, save_json
 from .compare import compare_runs, markdown_summary
+from .dataset import load_cases
 from .providers import CachedProvider, make_provider
 from .report import build_report, write_report
 from .runner import SuiteConfig, run_suite
@@ -109,8 +110,50 @@ def labels(run_files, out):
     """Export judged answers from one or more runs to a CSV for you to score by hand (1-5)."""
     n = export_labels([_load(f) for f in run_files], out)
     console.print(
-        f"Wrote {n} answers to {out}. Fill in the human_score column (1-5), then run `evalforge calibrate {out}`."
+        f"Wrote {n} answers to {out}. Score them with `evalforge score {out} --cases <suite>/cases.yaml`, then run `evalforge calibrate {out}`."
     )
+
+
+@cli.command()
+@click.argument("labels_file", type=click.Path(exists=True, dir_okay=False))
+@click.option(
+    "--cases", "cases_file", type=click.Path(exists=True, dir_okay=False), help="cases.yaml, to show each rubric."
+)
+@click.option("--seed", default=0, show_default=True, help="Shuffle seed for the blind order.")
+def score(labels_file, cases_file, seed):
+    """Score answers by hand, one at a time, blind to the judge's score and the prompt.
+
+    Answers are shuffled across prompts. Your score is saved after every answer, so you
+    can stop with q and pick up later.
+    """
+    rows = read_labels(labels_file)
+    rubrics = {}
+    if cases_file:
+        rubrics = {
+            c.id: next((ch.rubric for ch in c.checks if ch.type == "judge" and ch.rubric), "")
+            for c in load_cases(cases_file)
+        }
+    todo = blind_order(rows, seed)
+    if not todo:
+        console.print("Every answer already has a human_score.")
+        return
+    for n, i in enumerate(todo, 1):
+        r = rows[i]
+        case_id = r["id"].split("/")[-1]
+        console.rule(f"Answer {n} of {len(todo)}")
+        console.print(f"[bold]Question:[/] {r['question']}")
+        if rubrics.get(case_id):
+            console.print(f"[bold]Rubric:[/] {rubrics[case_id]}")
+        console.print(f"[bold]Answer:[/]\n{r['answer']}\n")
+        choice = click.prompt(
+            "Score 1-5 (q to stop)", type=click.Choice(["1", "2", "3", "4", "5", "q"]), show_choices=False
+        )
+        if choice == "q":
+            break
+        r["human_score"] = choice
+        write_labels(rows, labels_file)
+    left = len(blind_order(rows, seed))
+    console.print(f"Saved. {left} left." if left else f"All scored. Next: `evalforge calibrate {labels_file}`")
 
 
 @cli.command()
@@ -119,7 +162,10 @@ def labels(run_files, out):
 @click.option("--out", "-o", default="runs/calibration.json", show_default=True, type=click.Path(dir_okay=False))
 def calibrate(labels_file, threshold, out):
     """Measure agreement between the judge and your human scores."""
-    cal = calibrate_labels(labels_file, threshold=threshold)
+    try:
+        cal = calibrate_labels(labels_file, threshold=threshold)
+    except ValueError as e:
+        raise click.ClickException(f"{e}. Try `evalforge score {labels_file} --cases <suite>/cases.yaml`.") from e
     save_json(cal.to_dict(), out)
     console.print(
         f"{cal.n} labelled answers · pass/fail agreement {cal.pass_fail_agreement:.0%} · kappa {cal.kappa} · within ±1 {cal.within_one:.0%}"

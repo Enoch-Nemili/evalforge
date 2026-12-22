@@ -64,10 +64,10 @@ evalforge report runs/banking-faq-v2_grounded.json --base runs/banking-faq-v1_ba
 ## Checking the judge
 
 ```bash
-evalforge labels runs/banking-faq-v1_basic.json runs/banking-faq-v2_grounded.json   # judged answers from both runs, empty human_score column
-# ...score each answer 1-5 yourself in a spreadsheet...
+evalforge labels runs/banking-faq-v1_basic.json runs/banking-faq-v3_balanced.json  # judged answers from both runs
+evalforge score labels/labels.csv --cases suites/banking_faq/cases.yaml           # score blind: shuffled, no judge score or prompt shown
 evalforge calibrate labels/labels.csv                                     # agreement, kappa, leniency, length bias
-evalforge bias runs/banking-faq-v1_basic.json runs/banking-faq-v2_grounded.json   # position bias
+evalforge bias runs/banking-faq-v1_basic.json runs/banking-faq-v3_balanced.json  # position bias
 ```
 
 | Measure | What it tells you |
