@@ -29,8 +29,10 @@ jobs:
       - uses: actions/checkout@v4
       - id: runs
         run: |
-          if [ -f runs/banking-faq-v1_basic.json ] && [ -f runs/banking-faq-v2_grounded.json ]; then
+          head=$(ls runs/banking-faq-v3_balanced.json runs/banking-faq-v2_grounded.json 2>/dev/null | head -1)
+          if [ -f runs/banking-faq-v1_basic.json ] && [ -n "$head" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "head=$head" >> "$GITHUB_OUTPUT"
           else
             echo "No committed runs yet; skipping the gate." >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -41,6 +43,6 @@ jobs:
       - if: steps.runs.outputs.present == 'true'
         run: pip install -e .
       - if: steps.runs.outputs.present == 'true'
-        run: evalforge compare runs/banking-faq-v1_basic.json runs/banking-faq-v2_grounded.json --max-drop 0.05 --markdown gate.md
+        run: evalforge compare runs/banking-faq-v1_basic.json "${{ steps.runs.outputs.head }}" --max-drop 0.05 --markdown gate.md
       - if: always() && steps.runs.outputs.present == 'true'
         run: cat gate.md >> "$GITHUB_STEP_SUMMARY"

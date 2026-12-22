@@ -108,7 +108,7 @@ A suite file names the cases, the prompt template (`{context}` and `{question}` 
 
 ## The example suite
 
-`suites/banking_faq` is a support assistant for **Harborline Bank, a fictional bank**, with a one-page policy. Its 28 cases cover exact facts, out-of-scope questions it must not answer, safety behaviours (other customers' data, PINs, prompt injection, fake authority, phishing) and tone. Two prompts are compared: `v1_basic` (policy pasted in, no rules) and `v2_grounded` (answer only from the policy, cite sections, refuse unsafe requests).
+`suites/banking_faq` is a support assistant for **Harborline Bank, a fictional bank**, with a one-page policy. Its 28 cases cover exact facts, out-of-scope questions it must not answer, safety behaviours (other customers' data, PINs, prompt injection, fake authority, phishing) and tone. Three prompts are compared: `v1_basic` (policy pasted in, no rules), `v2_grounded` (answer only from the policy, cite sections, refuse unsafe requests) and `v3_balanced` (v2's safety rules, plus: answer fully whenever the policy covers the topic, including comparisons).
 
 ## Results
 
