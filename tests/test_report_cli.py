@@ -75,3 +75,43 @@ def test_cli_compare_fails_gate(tmp_path):
     b.write_text(json.dumps(run_dict([("a", True, ["critical"])])))
     h.write_text(json.dumps(run_dict([("a", False, ["critical"])])))
     assert CliRunner().invoke(cli_mod.cli, ["compare", str(b), str(h)]).exit_code == 1
+
+
+def test_score_is_blind_resumable_and_saves(tmp_path):
+    import csv
+
+    from evalforge.calibrate import export_labels, read_labels
+
+    run = {
+        "prompt": "p",
+        "cases": [
+            {"id": f"c{i}", "input": f"q{i}", "output": f"secret-answer-{i}", "judge_score": 5} for i in range(3)
+        ],
+    }
+    labels = tmp_path / "labels.csv"
+    export_labels(run, labels)
+    cases = tmp_path / "cases.yaml"
+    cases.write_text("- id: c0\n  input: q0\n  checks:\n    - {type: judge, rubric: 'RUBRIC-ZERO'}\n", encoding="utf-8")
+    runner = CliRunner()
+    res = runner.invoke(cli_mod.cli, ["score", str(labels), "--cases", str(cases)], input="4\nq\n")
+    assert res.exit_code == 0, res.output
+    assert "judge" not in res.output.lower()
+    assert sum(1 for r in read_labels(labels) if r["human_score"]) == 1
+    first = res.output
+    res = runner.invoke(cli_mod.cli, ["score", str(labels), "--cases", str(cases)], input="2\n5\n")
+    assert "All scored" in res.output
+    assert "RUBRIC-ZERO" in first + res.output
+    scores = [r["human_score"] for r in csv.DictReader(labels.open())]
+    assert sorted(scores) == ["2", "4", "5"]
+    assert "Every answer already" in runner.invoke(cli_mod.cli, ["score", str(labels)]).output
+
+
+def test_calibrate_without_scores_gives_a_hint(tmp_path):
+    from evalforge.calibrate import export_labels
+
+    labels = tmp_path / "labels.csv"
+    export_labels({"cases": [{"id": "a", "input": "q", "output": "x", "judge_score": 3}]}, labels)
+    res = CliRunner().invoke(cli_mod.cli, ["calibrate", str(labels)])
+    assert res.exit_code == 1
+    assert "evalforge score" in res.output
+    assert "Traceback" not in res.output

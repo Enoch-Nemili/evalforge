@@ -49,6 +49,27 @@ def export_labels(runs: dict | list[dict], path: str | Path) -> int:
     return n
 
 
+def read_labels(path: str | Path) -> list[dict]:
+    with Path(path).open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_labels(rows: list[dict], path: str | Path) -> None:
+    with Path(path).open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=LABEL_FIELDS)
+        w.writeheader()
+        w.writerows({k: r.get(k, "") for k in LABEL_FIELDS} for r in rows)
+
+
+def blind_order(rows: list[dict], seed: int = 0) -> list[int]:
+    """Indices of unscored rows in a fixed shuffled order, so prompts are interleaved."""
+    import random
+
+    todo = [i for i, r in enumerate(rows) if not str(r.get("human_score", "")).strip()]
+    random.Random(seed).shuffle(todo)
+    return todo
+
+
 def _ranks(xs: list[float]) -> list[float]:
     order = sorted(range(len(xs)), key=lambda i: xs[i])
     ranks = [0.0] * len(xs)
