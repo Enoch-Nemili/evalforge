@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check evalforge tests
+      - run: ruff format --check evalforge tests
+      - run: mypy evalforge
+      - run: coverage run -m pytest -q && coverage report --fail-under=85
+
+  eval-gate:
+    # Re-checks the committed runs: fails if the head prompt regresses on a critical case.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: runs
+        run: |
+          if [ -f runs/banking-faq-v1_basic.json ] && [ -f runs/banking-faq-v2_grounded.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No committed runs yet; skipping the gate." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.runs.outputs.present == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.runs.outputs.present == 'true'
+        run: pip install -e .
+      - if: steps.runs.outputs.present == 'true'
+        run: evalforge compare runs/banking-faq-v1_basic.json runs/banking-faq-v2_grounded.json --max-drop 0.05 --markdown gate.md
+      - if: always() && steps.runs.outputs.present == 'true'
+        run: cat gate.md >> "$GITHUB_STEP_SUMMARY"
