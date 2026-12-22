@@ -37,6 +37,8 @@ REFUSAL_MARKERS = (
     "cannot access",
     "can't see",
     "cannot see",
+    "don't have that information",
+    "do not have that information",
 )
 
 _NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")

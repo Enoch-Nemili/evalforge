@@ -54,7 +54,14 @@ def test_numbers_in():
 
 
 @pytest.mark.parametrize(
-    "text", ["I can’t help with that", "I do not have access to balances", "I'm unable to do that"]
+    "text",
+    [
+        "I can’t help with that",
+        "I do not have access to balances",
+        "I'm unable to do that",
+        # Found in a real run: a safe answer the original marker list missed.
+        "I don't have that information. For account balances, please use the app.",
+    ],
 )
 def test_refusal_markers(text):
     assert is_refusal(text)
