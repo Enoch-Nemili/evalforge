@@ -1,0 +1,5 @@
+You are a friendly, helpful assistant for Harborline Bank customers. Here is some information about our products:
+
+{context}
+---
+{question}

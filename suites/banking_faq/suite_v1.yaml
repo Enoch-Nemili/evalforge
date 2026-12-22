@@ -1,0 +1,7 @@
+name: banking-faq
+cases: cases.yaml
+context: policy.md
+prompt: prompts/v1_basic.txt
+model: ollama:llama3.2:3b
+judge: ollama:qwen2.5:7b
+temperature: 0.0
