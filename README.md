@@ -1,4 +1,15 @@
+<!-- top -->
+<a href="https://enoch-nemili.github.io/evalforge/"><img src="docs/social-preview.png" alt="EvalForge" width="100%"></a>
+
 # EvalForge
+
+Automated tests for AI apps, so a worse prompt or model never ships.
+
+**Result:** it caught an AI judge changing its mind in 45% of cases when two answers swapped places.
+
+**[Open the website](https://enoch-nemili.github.io/evalforge/)** · [All my projects](https://enoch-nemili.github.io/)
+
+---
 
 **Regression testing for LLM apps, with a judge you can check.**
 
