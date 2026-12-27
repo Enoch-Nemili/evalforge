@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EvalForge: Harborline Bank FAQ assistant</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/theme.css">
 </head>
 <body>
+<nav class="topnav" aria-label="Page"><a class="me" href="https://enoch-nemili.github.io/">Enoch Das Nemili</a><div><a href="#lab">Run the gate</a><a href="#report">Full report</a><a class="gh" href="https://github.com/Enoch-Nemili/evalforge">GitHub</a></div></nav>
+<header class="top-hero drop"><div><h1>Did it really improve, or did you get lucky?</h1><p>I changed a chatbot's instructions and its score went up. EvalForge re-runs the test hundreds of times to see if that was luck. Every ball is one re-run.</p><div class="opts" role="group" aria-label="Which result"><button type="button" data-c="real">What really happened</button><button type="button" data-c="luck">A change that did nothing</button><button type="button" data-c="big">A change that fixed everything</button></div></div><div><div class="case"><canvas id="board" role="img" aria-label="A brass ball-drop board. Balls pile up in columns from worse to better."></canvas></div><p id="drop-say" aria-live="polite"></p></div></header>
 <div class="wrap">
-<nav class="nav"><a href="https://enoch-nemili.github.io/">Enoch Das Nemili</a><div><a href="#lab">Try it</a><a href="#report">Full report</a><a href="https://github.com/Enoch-Nemili/evalforge">GitHub</a></div></nav>
-<section class="hero"><h1>Did that prompt change help, or did you get lucky?</h1><p>EvalForge tests a chatbot before and after a change, works out how much of the difference could be chance, and stops the release if something important breaks.</p><div class="cta"><a href="#lab">Try the release gate</a><a href="#report">See the full report</a></div></section>
 <section id="lab"><h2 class="sech">You run the release gate</h2><p class="secp">These are 28 real test questions for a bank chatbot, answered with an old prompt and a new one. Click any question to flip the new answer between right and wrong, and watch the decision change.</p>
 <div class="lab"><div class="panel"><div class="cta"><button class="lb" type="button" id="lab-real">What really happened</button><button class="lb" type="button" id="lab-crit">Break one critical answer</button><button class="lb" type="button" id="lab-swap">Fix 4, break 3</button></div><div id="lab-grid"></div><div class="key"><span><i style="background:var(--good)"></i>fixed</span><span><i style="background:var(--bad)"></i>broke</span><span><i style="background:var(--line2)"></i>right in both</span><span><i style="box-shadow:inset 0 0 0 2px var(--line2)"></i>wrong in both</span></div></div>
 <div class="panel"><p id="lab-v" aria-live="polite"></p><p id="lab-why"></p><div id="lab-n"></div><canvas id="lab-hist" role="img" aria-label="2,000 re-runs of the test, sorted from worse to better"></canvas><p id="lab-ci"></p><label for="lab-drop">Drop you would accept: <span id="lab-dropv"></span></label><input type="range" id="lab-drop" min="0" max="20" step="1" value="0"></div></div></section>
@@ -30,6 +31,7 @@
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/lab.js"></script>
+<script src="assets/hero.js"></script>
 <script src="https://enoch-nemili.github.io/projects.js" defer></script>
 </body>
 </html>
