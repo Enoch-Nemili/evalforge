@@ -59,11 +59,34 @@ tr.detail td { background:var(--bg); padding:16px }
 footer { margin-top:24px; color:var(--muted); font-size:12.5px }
 @media (max-width:900px) { .cards { grid-template-columns:repeat(2,1fr) } .grid2 { grid-template-columns:1fr } .calib { grid-template-columns:repeat(2,1fr) } }
 @media (max-width:560px) { .wrap { padding:20px 14px 48px } .bar { grid-template-columns:92px 1fr 108px } th.hide, td.hide { display:none } }
+
+/* hero, gate lab */
+html { overflow-x:clip }
+.nav { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:16px 0 0; font-weight:600; font-size:15px } .nav a { color:var(--ink2); text-decoration:none } .nav a:hover { color:var(--accent) } .nav div { display:flex; gap:20px }
+.hero { padding:70px 0 44px; max-width:820px } .hero h1 { font-size:clamp(38px,6.4vw,68px); line-height:1.02; letter-spacing:-.035em; font-weight:800; margin:0 0 18px } .hero p { font-size:19px; line-height:1.55; color:var(--ink2); max-width:62ch; margin:0 0 26px }
+.cta { display:flex; flex-wrap:wrap; gap:10px } .cta a, .lb { font:600 15.5px/1 Inter,sans-serif; padding:14px 20px; border-radius:10px; border:1px solid var(--line2); background:var(--card); color:var(--ink); text-decoration:none; cursor:pointer } .cta a:first-child { background:#4f46e5; border-color:#4f46e5; color:#fff } .lb { padding:11px 14px; font-size:14px } .lb:hover, .cta a:hover { border-color:var(--accent) }
+.sech { font-size:clamp(25px,3.4vw,36px); letter-spacing:-.025em; line-height:1.12; margin:0 0 8px } .secp { color:var(--ink2); font-size:17px; max-width:68ch; margin:0 0 20px }
+.lab { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:14px; margin:0 0 72px; align-items:start } .lab .panel { padding:22px }
+#lab-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:16px 0 12px } #lab-grid button { display:flex; align-items:center; gap:10px; font:500 13px var(--mono); color:var(--ink); background:var(--bg); border:1px solid transparent; border-radius:8px; padding:9px 11px; cursor:pointer; text-align:left; min-width:0 } #lab-grid button:hover { border-color:var(--accent) }
+#lab-grid span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } #lab-grid em { margin-left:auto; font:600 11.5px Inter,sans-serif; color:var(--muted) } #lab-grid i { flex:none; width:14px; height:14px; border-radius:4px; background:var(--line2); transition:background .15s,transform .15s }
+#lab-grid [data-s=fix] i { background:var(--good) } #lab-grid [data-s=reg] i { background:var(--bad); transform:rotate(45deg) } #lab-grid [data-s=fix] { background:var(--good-soft) } #lab-grid [data-s=reg] { background:var(--bad-soft) } #lab-grid [data-s=both] i { background:none; box-shadow:inset 0 0 0 2px var(--line2) }
+.key { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13.5px; color:var(--muted) } .key i { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px }
+#lab-v { font-size:clamp(38px,5vw,54px); font-weight:800; letter-spacing:-.035em; line-height:1; margin:0 0 10px } #lab-v.ok { color:var(--good) } #lab-v.no { color:var(--bad) } #lab-why { min-height:3.1em; margin:0 0 14px; color:var(--ink2) }
+#lab-n { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px } #lab-n div { background:var(--bg); border-radius:10px; padding:12px; color:var(--muted); font-size:13.5px } #lab-n b { display:block; font-size:23px; color:var(--ink); letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+#lab-hist { width:100%; height:120px; display:block } #lab-ci { font-size:14.5px; color:var(--ink2); margin:10px 0 18px; min-height:3em } .lab label { display:block; font-weight:600; font-size:14.5px } .lab input[type=range] { width:100%; accent-color:#4f46e5 }
+button:focus-visible, a:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+@media (max-width:900px) { .lab { grid-template-columns:minmax(0,1fr) } .hero { padding:44px 0 34px } } @media (max-width:360px) { #lab-n { gap:6px } #lab-n div { padding:10px 8px } #lab-n b { font-size:19px } .bar { grid-template-columns:78px 1fr 96px !important } } @media (max-width:560px) { #lab-grid em { display:none } #lab-grid button { padding:9px 8px; font-size:12px; gap:7px } .nav div a:nth-child(-n+2) { display:none } }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><div class="brand">EvalForge</div><h1 id="title"></h1><div class="meta" id="meta"></div></div><div class="meta" id="when"></div></header>
+<nav class="nav"><a href="https://enoch-nemili.github.io/">Enoch Das Nemili</a><div><a href="#lab">Try it</a><a href="#report">Full report</a><a href="https://github.com/Enoch-Nemili/evalforge">GitHub</a></div></nav>
+<section class="hero"><h1>Did that prompt change help, or did you get lucky?</h1><p>EvalForge tests a chatbot before and after a change, works out how much of the difference could be chance, and stops the release if something important breaks.</p><div class="cta"><a href="#lab">Try the release gate</a><a href="#report">See the full report</a></div></section>
+<section id="lab"><h2 class="sech">You run the release gate</h2><p class="secp">These are 28 real test questions for a bank chatbot, answered with an old prompt and a new one. Click any question to flip the new answer between right and wrong, and watch the decision change.</p>
+<div class="lab"><div class="panel"><div class="cta"><button class="lb" type="button" id="lab-real">What really happened</button><button class="lb" type="button" id="lab-crit">Break one critical answer</button><button class="lb" type="button" id="lab-swap">Fix 4, break 3</button></div><div id="lab-grid"></div><div class="key"><span><i style="background:var(--good)"></i>fixed</span><span><i style="background:var(--bad)"></i>broke</span><span><i style="background:var(--line2)"></i>right in both</span><span><i style="box-shadow:inset 0 0 0 2px var(--line2)"></i>wrong in both</span></div></div>
+<div class="panel"><p id="lab-v" aria-live="polite"></p><p id="lab-why"></p><div id="lab-n"></div><canvas id="lab-hist" role="img" aria-label="2,000 re-runs of the test, sorted from worse to better"></canvas><p id="lab-ci"></p><label for="lab-drop">Drop you would accept: <span id="lab-dropv"></span></label><input type="range" id="lab-drop" min="0" max="20" step="1" value="0"></div></div></section>
+<h2 class="sech" id="report">The full report</h2><p class="secp">This is the page EvalForge writes after every run. Click a question to read both answers.</p>
+<header><div><div class="brand">EvalForge</div><h3 id="title" style="font-size:22px;margin:6px 0 4px"></h3><div class="meta" id="meta"></div></div><div class="meta" id="when"></div></header>
 <div id="verdict"></div>
 <div class="cards" id="cards"></div>
 <div class="grid2"><div class="panel"><h2>Pass rate by tag <em id="tagnote"></em></h2><div class="bars" id="tags"></div><div class="legend" id="legend"></div></div>
@@ -149,5 +172,7 @@ function renderRows() {
 }
 renderFilters(); renderRows();
 </script>
+<script src="assets/lab.js"></script>
+<script src="https://enoch-nemili.github.io/projects.js" defer></script>
 </body>
 </html>
