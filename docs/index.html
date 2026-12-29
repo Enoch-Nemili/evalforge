@@ -8,12 +8,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/theme.css">
+<meta name="description" content="Did the new version really improve, or did it get lucky? Play with real test results and see how often luck alone could fool you.">
+<link rel="canonical" href="https://enoch-nemili.github.io/evalforge/">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<meta name="theme-color" content="#1c1410">
+<meta name="author" content="Enoch Das Nemili">
+<meta property="og:title" content="EvalForge">
+<meta property="og:description" content="Did the new version really improve, or did it get lucky? Play with real test results and see how often luck alone could fool you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enoch-nemili.github.io/evalforge/">
+<meta property="og:image" content="https://enoch-nemili.github.io/evalforge/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "EvalForge", "url": "https://enoch-nemili.github.io/evalforge/", "codeRepository": "https://github.com/Enoch-Nemili/evalforge", "author": {"@type": "Person", "name": "Enoch Das Nemili", "url": "https://enoch-nemili.github.io/"}, "description": "Did the new version really improve, or did it get lucky? Play with real test results and see how often luck alone could fool you."}</script>
+<link rel="stylesheet" href="assets/access.css">
 </head>
 <body>
+<a class="skip-link" href="#lab">Skip to the content</a>
+<noscript><p class="needs-js">The interactive parts of this page need JavaScript turned on.</p></noscript>
 <nav class="topnav" aria-label="Page"><a class="me" href="https://enoch-nemili.github.io/">Enoch Das Nemili</a><div><a href="#lab">Run the gate</a><a href="#report">Full report</a><a class="gh" href="https://github.com/Enoch-Nemili/evalforge">GitHub</a></div></nav>
 <header class="top-hero drop"><div><h1>Did it really improve, or did you get lucky?</h1><p>I changed a chatbot's instructions and its score went up. EvalForge re-runs the test hundreds of times to see if that was luck. Every ball is one re-run.</p><div class="opts" role="group" aria-label="Which result"><button type="button" data-c="real">What really happened</button><button type="button" data-c="luck">A change that did nothing</button><button type="button" data-c="big">A change that fixed everything</button></div></div><div><div class="case"><canvas id="board" role="img" aria-label="A brass ball-drop board. Balls pile up in columns from worse to better."></canvas></div><p id="drop-say" aria-live="polite"></p></div></header>
 <div class="wrap">
-<section id="lab"><h2 class="sech">You run the release gate</h2><p class="secp">These are 28 real test questions for a bank chatbot, answered with an old prompt and a new one. Click any question to flip the new answer between right and wrong, and watch the decision change.</p>
+<section id="lab" tabindex="-1"><h2 class="sech">You run the release gate</h2><p class="secp">These are 28 real test questions for a bank chatbot, answered with an old prompt and a new one. Click any question to flip the new answer between right and wrong, and watch the decision change.</p>
 <div class="lab"><div class="panel"><div class="cta"><button class="lb" type="button" id="lab-real">What really happened</button><button class="lb" type="button" id="lab-crit">Break one critical answer</button><button class="lb" type="button" id="lab-swap">Fix 4, break 3</button></div><div id="lab-grid"></div><div class="key"><span><i style="background:var(--good)"></i>fixed</span><span><i style="background:var(--bad)"></i>broke</span><span><i style="background:var(--line2)"></i>right in both</span><span><i style="box-shadow:inset 0 0 0 2px var(--line2)"></i>wrong in both</span></div></div>
 <div class="panel"><p id="lab-v" aria-live="polite"></p><p id="lab-why"></p><div id="lab-n"></div><canvas id="lab-hist" role="img" aria-label="2,000 re-runs of the test, sorted from worse to better"></canvas><p id="lab-ci"></p><label for="lab-drop">Drop you would accept: <span id="lab-dropv"></span></label><input type="range" id="lab-drop" min="0" max="20" step="1" value="0"></div></div></section>
 <h2 class="sech" id="report">The full report</h2><p class="secp">This is the page EvalForge writes after every run. Click a question to read both answers.</p>
